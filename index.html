@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hotel Aalayaa – Pure Veg Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #4a9c2f;
+    --dark: #1e2d1a;
+    --gold: #c8a96e;
+    --cream: #fdf8f0;
+    --text: #333;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Lato',sans-serif; background:#fff; color:var(--text); }
+
+  /* NAV */
+  nav {
+    background:var(--dark);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 40px; position:sticky; top:0; z-index:100;
+    box-shadow:0 2px 12px rgba(0,0,0,.4);
+  }
+  .logo-wrap img { height:70px; padding:8px 0; }
+  nav ul { list-style:none; display:flex; gap:30px; }
+  nav ul li a {
+    color:#fff; text-decoration:none; font-size:14px;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:24px 0; display:block; border-bottom:3px solid transparent;
+    transition:border-color .25s, color .25s;
+  }
+  nav ul li a:hover { border-color:var(--green); color:var(--gold); }
+
+  /* HERO */
+  .hero {
+    position:relative; height:92vh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background:linear-gradient(135deg, #0d1f0a 0%, #1e3a14 50%, #0d1f0a 100%);
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1600&q=80') center/cover;
+    opacity:.25;
+  }
+  .hero-pattern {
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(74,156,47,.04) 0, rgba(74,156,47,.04) 1px, transparent 0, transparent 50%);
+    background-size:30px 30px;
+  }
+  .hero-content { position:relative; z-index:2; }
+  .hero-badge {
+    display:inline-block; border:1px solid var(--gold);
+    color:var(--gold); font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; padding:6px 20px; margin-bottom:24px;
+    animation: fadeDown .8s ease both;
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif; font-size:clamp(48px,7vw,90px);
+    color:#fff; line-height:1.1; margin-bottom:16px;
+    animation: fadeDown .9s .1s ease both;
+  }
+  .hero h1 span { color:var(--green); }
+  .hero p {
+    color:rgba(255,255,255,.75); font-size:18px; letter-spacing:1px;
+    margin-bottom:40px; animation: fadeDown .9s .2s ease both;
+  }
+  .btn {
+    display:inline-block; padding:14px 36px; font-size:13px;
+    letter-spacing:2px; text-transform:uppercase; text-decoration:none;
+    font-weight:700; transition:all .3s; cursor:pointer;
+  }
+  .btn-green { background:var(--green); color:#fff; }
+  .btn-green:hover { background:#3a7a23; transform:translateY(-2px); box-shadow:0 8px 24px rgba(74,156,47,.4); }
+  .btn-outline { border:2px solid var(--gold); color:var(--gold); margin-left:16px; }
+  .btn-outline:hover { background:var(--gold); color:var(--dark); transform:translateY(-2px); }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background:var(--green); color:#fff; padding:10px 0;
+    overflow:hidden; white-space:nowrap;
+  }
+  .marquee-inner {
+    display:inline-block; animation:marquee 20s linear infinite;
+    font-size:13px; letter-spacing:2px; text-transform:uppercase;
+  }
+  .marquee-inner span { margin:0 40px; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTION SHARED */
+  section { padding:80px 40px; }
+  .section-label {
+    font-size:11px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--green); margin-bottom:10px;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,50px);
+    color:var(--dark); line-height:1.2; margin-bottom:20px;
+  }
+  .divider {
+    width:60px; height:3px; background:var(--gold); margin:0 auto 40px;
+  }
+  .divider.left { margin:0 0 40px; }
+
+  /* ABOUT */
+  .about { background:var(--cream); }
+  .about-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .about-img { position:relative; }
+  .about-img img {
+    width:100%; border-radius:4px;
+    box-shadow:20px 20px 0 var(--green);
+  }
+  .about-img .badge-years {
+    position:absolute; bottom:-20px; right:-20px;
+    background:var(--dark); color:#fff; width:110px; height:110px;
+    border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    border:4px solid var(--gold);
+  }
+  .about-img .badge-years strong { font-size:32px; line-height:1; color:var(--gold); }
+  .about-img .badge-years span { font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .about-text p { color:#666; line-height:1.8; margin-bottom:20px; }
+
+  /* MENU HIGHLIGHTS */
+  .menu { background:#fff; text-align:center; }
+  .menu-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px;
+  }
+  .menu-card {
+    background:var(--cream); border-radius:8px; overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .menu-card:hover { transform:translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,.15); }
+  .menu-card img { width:100%; height:220px; object-fit:cover; }
+  .menu-card-body { padding:24px; }
+  .menu-card-body h3 {
+    font-family:'Playfair Display',serif; font-size:22px;
+    color:var(--dark); margin-bottom:8px;
+  }
+  .menu-card-body p { color:#777; font-size:14px; line-height:1.6; }
+  .veg-dot {
+    display:inline-block; width:12px; height:12px;
+    background:var(--green); border-radius:50%;
+    border:2px solid #fff; box-shadow:0 0 0 1px var(--green);
+    margin-right:6px; vertical-align:middle;
+  }
+
+  /* SERVICES */
+  .services { background:var(--dark); text-align:center; }
+  .services .section-title { color:#fff; }
+  .services-grid {
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;
+  }
+  .service-card {
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    padding:40px 30px; border-radius:6px; transition:background .3s, border-color .3s;
+  }
+  .service-card:hover { background:rgba(74,156,47,.15); border-color:var(--green); }
+  .service-icon { font-size:48px; margin-bottom:20px; }
+  .service-card h3 { color:#fff; font-size:18px; margin-bottom:12px; letter-spacing:.5px; }
+  .service-card p { color:rgba(255,255,255,.6); font-size:14px; line-height:1.7; }
+
+  /* GALLERY */
+  .gallery { background:var(--cream); text-align:center; }
+  .gallery-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:200px 200px;
+    gap:12px;
+  }
+  .gallery-item { overflow:hidden; border-radius:6px; }
+  .gallery-item:first-child { grid-row:1/3; }
+  .gallery-item img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s; display:block;
+  }
+  .gallery-item:hover img { transform:scale(1.05); }
+
+  /* CONTACT */
+  .contact { background:#fff; }
+  .contact-grid {
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .contact-info h3 {
+    font-family:'Playfair Display',serif; font-size:28px;
+    color:var(--dark); margin-bottom:24px;
+  }
+  .info-row { display:flex; gap:16px; margin-bottom:20px; align-items:flex-start; }
+  .info-icon {
+    width:44px; height:44px; background:var(--green);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:18px;
+  }
+  .info-row p { color:#666; line-height:1.6; }
+  .info-row strong { color:var(--dark); display:block; margin-bottom:2px; }
+  .contact-form h3 {
+    font-family:'Playfair Display',serif; font-size:28px;
+    color:var(--dark); margin-bottom:24px;
+  }
+  .form-group { margin-bottom:20px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; padding:14px 16px; border:1px solid #ddd;
+    border-radius:4px; font-size:14px; font-family:'Lato',sans-serif;
+    transition:border-color .3s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline:none; border-color:var(--green);
+  }
+  .form-group textarea { height:120px; resize:vertical; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+  /* FOOTER */
+  footer {
+    background:var(--dark); color:rgba(255,255,255,.6);
+    padding:50px 40px 24px;
+  }
+  .footer-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:50px;
+    margin-bottom:40px;
+  }
+  .footer-brand img { height:60px; margin-bottom:16px; }
+  .footer-brand p { font-size:14px; line-height:1.7; }
+  .footer-col h4 {
+    color:#fff; font-size:13px; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:20px;
+  }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+  .footer-col ul li a {
+    color:rgba(255,255,255,.6); text-decoration:none;
+    font-size:14px; transition:color .25s;
+  }
+  .footer-col ul li a:hover { color:var(--green); }
+  .footer-bottom {
+    max-width:1200px; margin:0 auto;
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:24px; text-align:center; font-size:13px;
+  }
+  .footer-bottom span { color:var(--green); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    nav { flex-direction:column; padding:16px; gap:12px; }
+    nav ul { flex-wrap:wrap; justify-content:center; gap:12px; }
+    nav ul li a { padding:8px 0; }
+    .about-grid, .contact-grid { grid-template-columns:1fr; gap:40px; }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:30px; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-item:first-child { grid-row:auto; }
+    .about-img { margin-bottom:30px; }
+  }
+  @media(max-width:600px) {
+    section { padding:60px 20px; }
+    .footer-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap">
+    <img src="data:image/jpeg;base64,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" alt="Hotel Aalayaa Logo"/>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 100% Pure Vegetarian</div>
+    <h1>Welcome to<br/><span>Hotel Aalayaa</span></h1>
+    <p>Authentic Indian Flavours · Tamil Nadu Specialities · Served with Love</p>
+    <a href="#menu" class="btn btn-green">Explore Menu</a>
+    <a href="#contact" class="btn btn-outline">Book a Table</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>🌿 Pure Veg Restaurant</span>
+    <span>🍛 South Indian Specialities</span>
+    <span>☕ Filter Coffee</span>
+    <span>🎉 Catering Available</span>
+    <span>🕐 Open 7 Days a Week</span>
+    <span>🌿 Pure Veg Restaurant</span>
+    <span>🍛 South Indian Specialities</span>
+    <span>☕ Filter Coffee</span>
+    <span>🎉 Catering Available</span>
+    <span>🕐 Open 7 Days a Week</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt="Restaurant Interior"/>
+      <div class="badge-years">
+        <strong>10+</strong>
+        <span>Years of<br/>Taste</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Serving Pure Vegetarian Goodness Since Day One</h2>
+      <div class="divider left"></div>
+      <p>Hotel Aalayaa is a beloved pure vegetarian restaurant rooted in the rich culinary heritage of Tamil Nadu. We bring you authentic home-style cooking — from crispy dosas and fluffy idlis to hearty rice meals and seasonal specials — all made fresh every day.</p>
+      <p>Our kitchen uses no onion, no garlic in many of our traditional preparations, and we take pride in sourcing the freshest local ingredients. Every dish is a celebration of flavour, simplicity, and love.</p>
+      <a href="#menu" class="btn btn-green" style="margin-top:10px">View Our Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <p class="section-label">What We Serve</p>
+  <h2 class="section-title">Our Signature Dishes</h2>
+  <div class="divider"></div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&q=80" alt="Dosa"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>Masala Dosa</h3>
+        <p>Crispy golden crepe filled with spiced potato masala, served with sambar and three chutneys.</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=600&q=80" alt="Thali"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>South Indian Thali</h3>
+        <p>A grand banana-leaf feast — rice, sambar, rasam, kootu, poriyal, papad, pickle & payasam.</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?w=600&q=80" alt="Idli"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>Soft Idli Platter</h3>
+        <p>Fluffy steamed rice cakes served with rich sambar and freshly ground coconut chutney.</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Biryani"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>Veg Biryani</h3>
+        <p>Fragrant basmati rice cooked with seasonal vegetables, aromatic spices & fried onions.</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80" alt="Sweets"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>Traditional Sweets</h3>
+        <p>Homemade halwa, kheer, kesari and seasonal festival sweets crafted with pure ghee.</p>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80" alt="Filter Coffee"/>
+      <div class="menu-card-body">
+        <h3><span class="veg-dot"></span>Filter Coffee</h3>
+        <p>Freshly brewed South Indian filter coffee — strong, frothy, and perfectly sweetened.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label" style="color:var(--gold)">What We Offer</p>
+  <h2 class="section-title">Our Services</h2>
+  <div class="divider" style="background:var(--green)"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🍽️</div>
+      <h3>Dine In</h3>
+      <p>Experience warm hospitality in our comfortable air-conditioned dining hall, perfect for family outings.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <h3>Takeaway & Parcel</h3>
+      <p>Freshly packed meals, snacks, and full tiffin orders ready for quick pickup.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎪</div>
+      <h3>Event Catering</h3>
+      <p>Full-service catering for weddings, corporate events, and special celebrations across the city.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Corporate Meals</h3>
+      <p>Daily lunch boxes and bulk orders for offices — healthy, hygienic and on time, every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <p class="section-label">Moments & Memories</p>
+  <h2 class="section-title">A Peek Inside Aalayaa</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant Ambience"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Food"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80" alt="South Indian Food"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Indian Sweets"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Spread"/>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="section-label">Get In Touch</p>
+      <h3>Visit Us or Book a Table</h3>
+      <div class="divider left"></div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <p><strong>Address</strong>No. 12, Main Street, Erode – 638001,<br/>Tamil Nadu, India</p>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <p><strong>Phone</strong>+91 98765 43210<br/>+91 98765 43211</p>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <p><strong>Hours</strong>Monday – Sunday<br/>6:00 AM – 10:30 PM</p>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <p><strong>Email</strong>info@hotelalayaa.com</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Make a Reservation</h3>
+      <div class="divider left"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name"/>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Phone Number"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Email Address"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <select>
+            <option>Number of Guests</option>
+            <option>1-2 Guests</option>
+            <option>3-5 Guests</option>
+            <option>6-10 Guests</option>
+            <option>10+ Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Special requests or message..."></textarea>
+      </div>
+      <button class="btn btn-green" style="width:100%; border:none; font-size:14px;">Book My Table</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="data:image/jpeg;base64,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" alt="Hotel Aalayaa"/>
+      <p>Hotel Aalayaa is your home for authentic South Indian vegetarian cuisine. Tradition, taste, and warmth in every bite.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Menu Highlights</h4>
+      <ul>
+        <li><a href="#">Masala Dosa</a></li>
+        <li><a href="#">South Indian Thali</a></li>
+        <li><a href="#">Idli & Vada</a></li>
+        <li><a href="#">Veg Biryani</a></li>
+        <li><a href="#">Filter Coffee</a></li>
+        <li><a href="#">Traditional Sweets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+      <ul>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">🐦 Twitter / X</a></li>
+        <li><a href="#">▶️ YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Hotel Aalayaa</span>. All Rights Reserved. | Pure Veg Restaurant, Tamil Nadu</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior:'smooth' });
+    });
+  });
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.menu-card,.service-card,.gallery-item').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
